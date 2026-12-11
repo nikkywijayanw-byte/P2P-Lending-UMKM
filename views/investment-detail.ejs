@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+<h1><%= investment.name %></h1>
+<p><%= investment.description %></p>
+<table>
+  <tr><th>Tipe</th><td><%= investment.InvestmentType %></td></tr>
+  <tr><th>Dana Dibutuhkan</th><td><%= investment.formattedAmount %></td></tr>
+  <tr><th>Dana Terkumpul</th><td><%= formatRupiah(funded) %></td></tr>
+</table>
+
+<h2>Company</h2>
+<img src="<%= investment.Company.companyLogo %>" alt="logo" width="80">
+<table>
+  <tr><th>Nama</th><td><%= investment.Company.name %></td></tr>
+  <tr><th>Lokasi</th><td><%= investment.Company.location %></td></tr>
+  <tr><th>Email</th><td><%= investment.Company.email || '-' %></td></tr>
+  <tr><th>Deskripsi</th><td><%= investment.Company.description %></td></tr>
+</table>
+
+<h2>Pemberi Dana</h2>
+<% if (!investment.Users.length) { %>
+  <p>Belum ada pemberi dana.</p>
+<% } else { %>
+  <table>
+    <% investment.Users.forEach(u => { %>
+      <tr><td><%= u.username || u.email %></td><td><%= formatRupiah(u.Portfolio.amount) %></td></tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<% const isOwner = investment.Company.UserId === user.id %>
+<% if (isOwner) { %>
+  <h2>Grafik Pendanaan</h2>
+  <div class="chart-box"><canvas id="fundingChart"></canvas></div>
+  <script src="/chartjs/chart.umd.js"></script>
+  <script>
+    new Chart(document.getElementById('fundingChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Terkumpul', 'Sisa kebutuhan'],
+        datasets: [{ data: <%- JSON.stringify(chartData) %> }]
+      }
+    });
+  </script>
+<% } %>
+
+<% if (!isOwner) { %>
+  <h2>Danai Investasi Ini</h2>
+  <form action="/investments/<%= investment.id %>/invest" method="POST">
+    <label>Jumlah Pendanaan (Rp)</label>
+    <input type="number" name="amount">
+    <button type="submit">Danai</button>
+  </form>
+<% } %>
+<p><a href="/investments">&larr; Kembali</a></p>
+<%- include('partials/footer') %>

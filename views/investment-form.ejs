@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<% const inv = investment || {} %>
+<h1><%= investment ? 'Edit Investasi' : 'Tambah Investasi' %></h1>
+<form action="<%= action %>" method="POST">
+  <label>Nama Investasi</label>
+  <input type="text" name="name" value="<%= inv.name || '' %>">
+  <label>Deskripsi</label>
+  <textarea name="description" rows="4"><%= inv.description || '' %></textarea>
+  <label>Tipe Investasi</label>
+  <select name="InvestmentType">
+    <option value="">-- Pilih tipe --</option>
+    <option value="low risk" <%= inv.InvestmentType === 'low risk' ? 'selected' : '' %>>low risk</option>
+    <option value="high risk" <%= inv.InvestmentType === 'high risk' ? 'selected' : '' %>>high risk</option>
+  </select>
+  <label>Dana Dibutuhkan (Rp)</label>
+  <input type="number" name="amount" value="<%= inv.amount || '' %>">
+  <button type="submit">Simpan</button>
+</form>
+<%- include('partials/footer') %>

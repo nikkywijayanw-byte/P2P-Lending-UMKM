@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Warung Kopi Nusantara",
+    "companyLogo": "https://placehold.co/120x120?text=Kopi",
+    "location": "Bandung",
+    "email": "halo@kopinusantara.com",
+    "description": "UMKM kedai kopi lokal yang menyajikan kopi dari petani Jawa Barat.",
+    "UserId": 1
+  },
+  {
+    "id": 2,
+    "name": "Batik Sari Indah",
+    "companyLogo": "https://placehold.co/120x120?text=Batik",
+    "location": "Solo",
+    "email": "info@batiksari.com",
+    "description": "UMKM produsen batik tulis dan batik cap dengan pasar ekspor kecil.",
+    "UserId": 2
+  }
+]

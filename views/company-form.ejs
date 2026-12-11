@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<h1>Buat Company</h1>
+<form action="/company/add" method="POST">
+  <label>Nama Company</label>
+  <input type="text" name="name">
+  <label>URL Logo</label>
+  <input type="text" name="companyLogo" placeholder="https://...">
+  <label>Lokasi</label>
+  <input type="text" name="location">
+  <label>Email (opsional)</label>
+  <input type="text" name="email">
+  <label>Deskripsi</label>
+  <textarea name="description" rows="4"></textarea>
+  <button type="submit">Simpan</button>
+</form>
+<%- include('partials/footer') %>

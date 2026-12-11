@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P2P Lending UMKM</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+    nav { background: #0b5d3b; padding: 12px 24px; display: flex; gap: 16px; align-items: center; }
+    nav a { color: #fff; text-decoration: none; }
+    nav .brand { font-weight: bold; font-size: 18px; margin-right: auto; }
+    main { max-width: 900px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    input, select, textarea { padding: 8px; margin: 4px 0 12px; width: 100%; box-sizing: border-box; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row input, .row select { width: auto; margin: 0; }
+    button, .btn { background: #0b5d3b; color: #fff; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .alert { padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; }
+    .ok { background: #d9f2e3; color: #0b5d3b; }
+    .bad { background: #fde2e2; color: #a12020; }
+    .chart-box { max-width: 380px; margin: 16px auto; }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/">P2P Lending UMKM</a>
+  <% if (user) { %>
+    <a href="/investments">Investasi</a>
+    <a href="/company/add">Company</a>
+    <a href="/investments/add">Tambah Investasi</a>
+    <a href="/portfolios">Portfolio Saya</a>
+    <span><%= user.username %> (<%= user.role %>)</span>
+    <a href="/logout">Logout</a>
+  <% } else { %>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+  <% } %>
+</nav>
+<main>
+  <% if (msg) { %><div class="alert ok"><%= msg %></div><% } %>
+  <% if (error) { %><div class="alert bad"><%= error %></div><% } %>
+  <% if (errors.length) { %>
+    <div class="alert bad">
+      <% errors.forEach(e => { %><div><%= e %></div><% }) %>
+    </div>
+  <% } %>

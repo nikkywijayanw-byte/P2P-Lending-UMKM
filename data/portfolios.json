@@ -1,0 +1,8 @@
+[
+  { "id": 1, "UserId": 3, "InvestmentId": 1, "amount": 5000000 },
+  { "id": 2, "UserId": 3, "InvestmentId": 3, "amount": 2000000 },
+  { "id": 3, "UserId": 4, "InvestmentId": 1, "amount": 3000000 },
+  { "id": 4, "UserId": 4, "InvestmentId": 2, "amount": 1500000 },
+  { "id": 5, "UserId": 5, "InvestmentId": 4, "amount": 4000000 },
+  { "id": 6, "UserId": 5, "InvestmentId": 5, "amount": 2500000 }
+]

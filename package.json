@@ -1,0 +1,25 @@
+{
+  "name": "p2p-lending-umkm",
+  "version": "1.0.0",
+  "description": "Peer to peer lending (pinjaman UMKM) - Phase 1 Pair Project",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.6.3",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1",
+    "sequelize": "^6.37.8"
+  },
+  "devDependencies": {
+    "sequelize-cli": "^6.6.2"
+  },
+  "keywords": [],
+  "author": ""
+}

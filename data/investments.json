@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Ekspansi Cabang Kopi Dago", "description": "Dana untuk membuka cabang kedua di kawasan Dago, Bandung.", "amount": 25000000, "InvestmentType": "low risk", "CompanyId": 1 },
+  { "id": 2, "name": "Mesin Roasting Baru", "description": "Pembelian mesin roasting untuk menaikkan kapasitas produksi biji kopi.", "amount": 15000000, "InvestmentType": "high risk", "CompanyId": 1 },
+  { "id": 3, "name": "Modal Bahan Baku Batik", "description": "Pembelian kain dan pewarna untuk pesanan musim lebaran.", "amount": 40000000, "InvestmentType": "low risk", "CompanyId": 2 },
+  { "id": 4, "name": "Toko Online Batik", "description": "Pembuatan website dan promosi digital untuk penjualan batik.", "amount": 20000000, "InvestmentType": "high risk", "CompanyId": 2 },
+  { "id": 5, "name": "Pelatihan Pengrajin", "description": "Pelatihan 10 pengrajin baru untuk meningkatkan produksi.", "amount": 10000000, "InvestmentType": "low risk", "CompanyId": 2 }
+]

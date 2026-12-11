@@ -1,0 +1,7 @@
+[
+  { "id": 1, "fullName": "Budi Santoso", "address": "Jl. Braga No. 10, Bandung", "phoneNumber": "081234567801", "UserId": 1 },
+  { "id": 2, "fullName": "Sari Wulandari", "address": "Jl. Slamet Riyadi No. 25, Solo", "phoneNumber": "081234567802", "UserId": 2 },
+  { "id": 3, "fullName": "Andi Pratama", "address": "Jl. Sudirman No. 5, Jakarta", "phoneNumber": "081234567803", "UserId": 3 },
+  { "id": 4, "fullName": "Dewi Lestari", "address": "Jl. Pemuda No. 12, Surabaya", "phoneNumber": "081234567804", "UserId": 4 },
+  { "id": 5, "fullName": "Rudi Hartono", "address": "Jl. Malioboro No. 8, Yogyakarta", "phoneNumber": "081234567805", "UserId": 5 }
+]

@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<h1>Register</h1>
+<form action="/register" method="POST">
+  <label>Username</label>
+  <input type="text" name="username">
+  <label>Email</label>
+  <input type="text" name="email">
+  <label>Password</label>
+  <input type="password" name="password">
+  <label>Role</label>
+  <select name="role">
+    <option value="">-- Pilih role --</option>
+    <option value="umkm">UMKM (pemilik usaha)</option>
+    <option value="investor">Investor (pemberi dana)</option>
+  </select>
+  <label>Nama Lengkap</label>
+  <input type="text" name="fullName">
+  <label>Nomor Telepon</label>
+  <input type="text" name="phoneNumber">
+  <label>Alamat</label>
+  <textarea name="address" rows="3"></textarea>
+  <button type="submit">Register</button>
+</form>
+<p>Sudah punya akun? <a href="/login">Login</a></p>
+<%- include('partials/footer') %>

@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>Login</h1>
+<form action="/login" method="POST">
+  <label>Role</label>
+  <select name="role">
+    <option value="">-- Pilih role --</option>
+    <option value="umkm">UMKM (pemilik usaha)</option>
+    <option value="investor">Investor (pemberi dana)</option>
+  </select>
+  <label>Email</label>
+  <input type="text" name="email">
+  <label>Password</label>
+  <input type="password" name="password">
+  <button type="submit">Login</button>
+</form>
+<p>Belum punya akun? <a href="/register">Register</a></p>
+<%- include('partials/footer') %>

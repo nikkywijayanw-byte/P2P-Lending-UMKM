@@ -1,0 +1,31 @@
+<%- include('partials/header') %>
+<h1>Portfolio Saya</h1>
+<p>Total pendanaan: <b><%= formatRupiah(total) %></b></p>
+<% if (!portfolios.length) { %>
+  <p>Anda belum mendanai investasi apa pun. <a href="/investments">Cari investasi</a></p>
+<% } else { %>
+  <div class="chart-box"><canvas id="portfolioChart"></canvas></div>
+  <table>
+    <thead><tr><th>Investasi</th><th>Company</th><th>Dana Saya</th></tr></thead>
+    <tbody>
+      <% portfolios.forEach(p => { %>
+        <tr>
+          <td><a href="/investments/<%= p.Investment.id %>"><%= p.Investment.name %></a></td>
+          <td><%= p.Investment.Company.name %></td>
+          <td><%= formatRupiah(p.amount) %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <script src="/chartjs/chart.umd.js"></script>
+  <script>
+    new Chart(document.getElementById('portfolioChart'), {
+      type: 'doughnut',
+      data: {
+        labels: <%- JSON.stringify(labels) %>,
+        datasets: [{ label: 'Dana (Rp)', data: <%- JSON.stringify(data) %> }]
+      }
+    });
+  </script>
+<% } %>
+<%- include('partials/footer') %>

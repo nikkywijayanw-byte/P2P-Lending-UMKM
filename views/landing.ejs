@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<h1>Peer to Peer Lending UMKM</h1>
+<p>Platform yang mempertemukan UMKM yang membutuhkan modal dengan sesama UMKM yang ingin memberi pendanaan.</p>
+<ul>
+  <li>UMKM mendaftarkan company dan membuat pengajuan investasi.</li>
+  <li>UMKM lain mencari investasi dan mendanai UMKM pilihan.</li>
+  <li>Pendana memantau komposisi dananya lewat grafik portfolio.</li>
+</ul>
+<% if (user) { %>
+  <a class="btn" href="/investments">Lihat Investasi</a>
+<% } else { %>
+  <a class="btn" href="/register">Daftar Sekarang</a>
+  <a class="btn" href="/login">Login</a>
+<% } %>
+<%- include('partials/footer') %>

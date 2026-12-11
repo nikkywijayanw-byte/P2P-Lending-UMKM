@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "username": "budi_umkm",
+    "email": "budi@umkm.com",
+    "password": "password123",
+    "role": "umkm"
+  },
+  {
+    "id": 2,
+    "username": "sari_batik",
+    "email": "sari@umkm.com",
+    "password": "password123",
+    "role": "umkm"
+  },
+  {
+    "id": 3,
+    "username": "andi_lender",
+    "email": "andi@mail.com",
+    "password": "password123",
+    "role": "umkm"
+  },
+  {
+    "id": 4,
+    "username": "dewi_lender",
+    "email": "dewi@mail.com",
+    "password": "password123",
+    "role": "umkm"
+  },
+  {
+    "id": 5,
+    "username": "rudi_lender",
+    "email": "rudi@mail.com",
+    "password": "password123",
+    "role": "umkm"
+  }
+]

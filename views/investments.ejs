@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<h1>Daftar Investasi UMKM</h1>
+<form action="/investments" method="GET" class="row">
+  <input type="text" name="search" placeholder="Cari nama investasi..." value="<%= search %>">
+  <select name="sort">
+    <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Terbaru</option>
+    <option value="amount_asc" <%= sort === 'amount_asc' ? 'selected' : '' %>>Dana terkecil</option>
+    <option value="amount_desc" <%= sort === 'amount_desc' ? 'selected' : '' %>>Dana terbesar</option>
+  </select>
+  <button type="submit">Cari</button>
+</form>
+<table>
+  <thead>
+    <tr><th>Investasi</th><th>Company</th><th>Lokasi</th><th>Tipe</th><th>Dana Dibutuhkan</th><th>Aksi</th></tr>
+  </thead>
+  <tbody>
+    <% if (!investments.length) { %>
+      <tr><td colspan="6">Tidak ada data investasi.</td></tr>
+    <% } %>
+    <% investments.forEach(inv => { %>
+      <tr>
+        <td><%= inv.name %></td>
+        <td><%= inv.Company.name %></td>
+        <td><%= inv.Company.location %></td>
+        <td><%= inv.InvestmentType %></td>
+        <td><%= inv.formattedAmount %></td>
+        <td>
+          <a href="/investments/<%= inv.id %>">Detail</a>
+          <% if (inv.Company.UserId === user.id) { %>
+            | <a href="/investments/<%= inv.id %>/edit">Edit</a>
+            | <a href="/investments/<%= inv.id %>/delete">Delete</a>
+          <% } %>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('partials/footer') %>
